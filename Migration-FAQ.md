@@ -32,5 +32,4 @@ Yes, the database is in the server side.
 **CLARIFY**Can’t see it on the blockchain, but it will be there on their account ID
 
 ## What happens to the transaction history of my shared wallet? Is there a way to show it?
-You will still be able to see the history on the previous blockchain using the stellar laboratory and can use the same public key to view transaction history on the new laboratory.
-
+You will still be able to see the history on the previous blockchain using the [Laboratory](https://laboratory.kininfrastructure.com/#?network=public) and can use the same public key to view transaction history on the [new laboratory](https://laboratory.kininfrastructure.com/#?network=public).
