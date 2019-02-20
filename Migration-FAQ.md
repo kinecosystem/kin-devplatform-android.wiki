@@ -4,7 +4,9 @@ Please refer to the official documentation to understand the minimum versions of
 
 ## Technical
 ### Do we need a new SDK?
-No, all you will need is the updated version of the Kin Dev Platform SDK everyone is using in the first Kin Developer Program. With the update 0.9 of the Android SDK, `Kin.Start()` was introduced, which is needed for the migration and is similar to iOS.
+The Dev Platform SDK has been updated to support the migration. Except for a small change in how the SDK is initialized, everything else is the same. [Android's latest release](https://github.com/kinecosystem/kin-devplatform-android/releases) and [iOS's latest release](https://github.com/kinecosystem/kin-devplatform-ios/releases) are available for download.
+
+Both SDKs introduced a new flow for `Kin.Start()`, which is needed for the migration and is similar to iOS.
 
 ## Is the flow of the migration different between android and iOS?
 The flow is the same, but there are different events and documentation available for the different platforms. See the documentation for iOS and Android.
@@ -35,39 +37,40 @@ Yes, the database is in the server side.
 You will still be able to see the history on the previous blockchain using the [Laboratory](https://laboratory.kininfrastructure.com/#?network=public) and can use the same public key to view transaction history on the [new laboratory](https://laboratory.kininfrastructure.com/#?network=public).
 
 # Issues and Errors
-Will launching a new app using the platform SDK before the migration cause any issues?
+## Will launching a new app using the platform SDK before the migration cause any issues?
 No, but you will need to migrate your new users on that application to the new blockchain. It might be best to launch after the migration flag is raised so that those users are automatically created on the Kin Blockchain.
 
 ## What happens when a user that is migrated tries to send Kin to a user that is not migrated? (peer  to peer)
-The transaction will fail with the exception ‘MigrationNeededException’. This will show up when one of the two users are not migrated.
+The transaction will succeed, but the recipient will not be able to receive their Kin until they also migrate. The balance and transaction histories for the two users might look out of sync until both users are on the Kin Blockchain.
 
 ## Since peer to peer transactions don’t work across the two blockchains, wouldn’t it be better to do the burn after the migration?
-Maybe, but we need to burn before migrating the user to the new blockchain due to compliance and providing a streamlined solution. In short, we need to burn the account before providing new kin to a user’s new wallet. We hope to reduce the issues with peer to peer by decreasing the downtime for the user and will ensure the servers are not overloaded.
+We need to burn before migrating the user to the new blockchain due to compliance and providing a streamlined solution. In short, we need to burn the account before providing new kin to a user’s new wallet. We hope to reduce the issues with peer to peer by decreasing the downtime for the user and will ensure the servers are not overloaded.
 
 ## What happens if the migration is happening when the user is doing the earn?
 If a user started the app before the migration started, then the migration process is initiated and the user is about to receive Kin (earn), an exception will be raised and the transaction will not happen. In Android the exception is ‘MigrationNeededException’, in iOS it is ‘KinMigrationError.migrationNeeded’.
 Developers can call ‘Kin.start()’ to re-initiate the migration process or the user can close the app and re-open it.
 
 ## What happens if the migration is happening when the user is doing the earn in the marketplace? 
-The user will get an error at the end of the earn opportunity in the marketplace and the transaction will not be successful. The user will then get the opportunity re-try the quiz and should be successfully migrated by then.
+The user will get an error at the end of the earn opportunity in the marketplace and the transaction will not be successful. The user will then get the opportunity re-try the quiz and should be successfully migrated by then. The entire process is managed inside the marketplace and developers (you) don't need to do anything.
 
-## What happens if the user is in the burning process and the app crashes or losses connection?
-Always try re-executing the migration. Re-executing the migration will continue from where it stopped previously and complete successfully. If you see it failing continuously, please log the error and handle it with a message for the user.
+## What happens if the user is in the burning process and the app crashes or loses connection?
+The migration will suspend at the last successful step and will restart when the user starts the app again. If you see it failing continuously, please log the error and handle it with a message for the user. Communicate directly with Kin about the error providing the logs, user ID and public address involved.
 
 ## What happens if the migration gets killed, does it restart?
 Please re-execute the migration. This will continue the migration from where it was killed in the previous attempt.
 
 ## If I go to production premature, will it have catastrophic failures?
-Big failures will happen but nothing catastrophic. It is just not ideal for users as it will stop them to migrate and not be successful. Before Feb 11th, the server won’t know about the migration so it will fail when a migration is attempted.
+As of Feb 11th developers can go to production with the latest SDK.
 
-Can we get a list of most common hiccups from the first few developers that migrate?
+## Can we get a list of most common hiccups from the first few developers that migrate?
+_We will keep updating this FAQ as we go through the migration process with each partner._
 
 # Timing
 ## When do you expect the migration to be complete?
 We want to work with the developers in the program to align with their schedule. We will not be turning off the previous blockchain any time soon, but would like everyone to update their SDK, and publish to their respective app stores in the next Month (Feb - March). The most important thing is that a large percentage of your users update their app with the new SDK before raising the migration flag so that migration is smooth.
 
 ## What are the current thoughts around timing for turning the old blockchain off?
-Current thinking is around 6 months from now, but is tentative. The most important thing is that we try to get all active end users migrated successfully so they continue to have a great experience using Kin. 
+The most important thing is that we try to get all active end users migrated successfully so they continue to have a great experience using Kin. A decision on time will be shared as the migration progresses.
 
 # Support
 ## Do I have to ask the user if they would like to migrate?
@@ -77,10 +80,10 @@ Short answer is no. We have looked at legal and compliance and found that we don
 Due to compliance, even though you don’t have to outright ask, you can’t force their account to migrate without the action of the user in opening their app.
 
 ## What happens if a user doesn’t want to move their data and history of transactions?
-We are not actually moving the history. The new account will be a fresh account with just the transaction to restore the balance from their old wallet. From the user interface perspective, the transaction history is actually saved on our server and we will just add new transactions to the server. The server isn’t change at all; the public address, private key and history is the same. The old blockchain history will still be there to check.
+We are not actually moving the history. The new account will be a fresh account with just the transaction to restore the balance from their old wallet. From the user interface perspective, the transaction history is actually saved on our server and we will just add new transactions to the server. The server isn’t changed at all; the public address, private key and history are the same. The old blockchain history will still be there to check.
 
 ## Will the Kin team be on a call during the time of migration?
-Please let us know when you plan to migrate so we are aware and plan to be online with you. Please fill out this google form to let us know your migration plan.
+Please let us know when you plan to migrate so we are aware and plan to be online with you. Please fill out [this google form](https://goo.gl/forms/17DialU71C6rvbEh1) to let us know your migration plan.
 
 ## How can I get help with the migration?
 Our team does have a support ticketing system which creates tickets for Alex Cohen to manage when you email devsupport@kinecosystem.com. Please be sure to email us and if your issue is more urgent, post it on slack in #migration or message Andrea or Alex directly.
