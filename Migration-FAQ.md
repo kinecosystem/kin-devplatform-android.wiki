@@ -43,15 +43,22 @@ No, but you will need to migrate your new users on that application to the new b
 ## What happens when a user that is migrated tries to send Kin to a user that is not migrated? (peer  to peer)
 The transaction will succeed, but the recipient will not be able to receive their Kin until they also migrate. The balance and transaction histories for the two users might look out of sync until both users are on the Kin Blockchain.
 
+## What happens when a user that is NOT migrated tries to send Kin to a user that is already migrated? (opposite of previous question)
+Users that have the latest SDK should be automatically migrated with `Kin.start()` is called. If a user hasn't updated their app the transaction will fail with the exception ‘MigrationNeededException’. You should recommend or force an update of the app in this case so that the user can execute transactions again.
+
+Please note that ALL transactions for this user will fail since the developer wallet (your wallet) will also be migrated to the Kin Blockchain.
+
 ## Since peer to peer transactions don’t work across the two blockchains, wouldn’t it be better to do the burn after the migration?
-We need to burn before migrating the user to the new blockchain due to compliance and providing a streamlined solution. In short, we need to burn the account before providing new kin to a user’s new wallet. We hope to reduce the issues with peer to peer by decreasing the downtime for the user and will ensure the servers are not overloaded.
+We are mitigating this risk by handling transactions from users in the new Kin Blockchain to users on the old blockchain. We can't unfortunately do the same the other way around.
+
+It's also important to remember that keeping the two blockchains active and in sync might become a problem over time, so we want to help users move as quickly as possible once the migration process is initiated for an app.
 
 ## What happens if the migration is happening when the user is doing the earn?
 If a user started the app before the migration started, then the migration process is initiated and the user is about to receive Kin (earn), an exception will be raised and the transaction will not happen. In Android the exception is ‘MigrationNeededException’, in iOS it is ‘KinMigrationError.migrationNeeded’.
 Developers can call ‘Kin.start()’ to re-initiate the migration process or the user can close the app and re-open it.
 
 ## What happens if the migration is happening when the user is doing the earn in the marketplace? 
-The user will get an error at the end of the earn opportunity in the marketplace and the transaction will not be successful. The user will then get the opportunity re-try the quiz and should be successfully migrated by then. The entire process is managed inside the marketplace and developers (you) don't need to do anything.
+The transaction will be successful, but the user will not see the Kin in their balance and in their transaction history until they are migrated. This is because when the `earn` completes KIN are sent to their new wallet on the Kin Blockchain.
 
 ## What happens if the user is in the burning process and the app crashes or loses connection?
 The migration will suspend at the last successful step and will restart when the user starts the app again. If you see it failing continuously, please log the error and handle it with a message for the user. Communicate directly with Kin about the error providing the logs, user ID and public address involved.
